@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go-Pal NGO</title>
+<meta name="claude:search" content="A one-page website for Go-Pal, the Global Organization for People's Advancement in Life, an NGO working across awareness, education, empowerment and community programs. It has a bold creative-studio look: oversized condensed capitals, a full-width animated network showreel that grows as you scroll, a ticker, a program list with a cursor-following preview, services, values, FAQs and a Let's Talk contact drawer. A separate POSH (Prevention of Sexual Harassment) tab covers services, an online course, a guide, trainings and FAQs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bold, confident, a little cheeky; a studio-grade voice for a people-first NGO.
+   IDEA: a creative studio's showreel site, where the "work" is the change Go-Pal makes in people's lives.
+   PICTURE: a full-bleed living "video" of people as points of light connecting into a network, growing to full width as you scroll.
+   COLOUR and TYPE: warm paper #efede8, near-black ink, one hot orange accent #ff5a1f. Anton oversized caps, Inter text.
+   LAYOUT: minimal top bar with a Let's Talk drawer, giant caps hero, ticker, about, staggered reel, program list with cursor preview, services list, values, FAQ, big footer CTA. */
+:root{color-scheme:light;--red:#b21236;--wine:#6e0a22;--cream:#f6ead7;--cream2:#efdcc0;--ink:#2a0a12;--mute:rgba(42,10,18,.7)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,.let{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,72px)}
+h3{font-size:clamp(24px,2.4vw,30px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(70px,10vw,140px) max(5vw,18px);position:relative}
+.red{background:var(--red);color:var(--cream)}
+.wine{background:var(--wine);color:var(--cream)}
+.hand{font-family:Caveat,cursive;font-size:26px;line-height:1.1}
+.pattern{background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120'%3E%3Ctext x='0' y='50' font-family='Georgia' font-style='italic' font-weight='700' font-size='46' fill='%23c41c42'%3EGo-Pal%3C/text%3E%3Ctext x='-130' y='110' font-family='Georgia' font-style='italic' font-weight='700' font-size='46' fill='%23c41c42'%3EGo-Pal Go-Pal%3C/text%3E%3C/svg%3E")}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;font:700 16px "DM Sans",sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:4px 5px 0 currentColor}
+.btn.solid{background:var(--cream);color:var(--red);border-color:var(--cream)}
+.btn.solid:hover{box-shadow:4px 5px 0 var(--wine)}
+.btn.rd{background:var(--red);color:var(--cream);border-color:var(--red)}
+.btn.rd:hover{box-shadow:4px 5px 0 var(--ink)}
+.btn .ar{transition:transform .35s}.btn:hover .ar{transform:translateX(4px)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+/* photo cards */
+.photo{position:relative;border-radius:26px;overflow:hidden;transform:rotate(var(--r,-2deg));box-shadow:0 30px 60px -30px rgba(42,10,18,.6);transition:transform .7s cubic-bezier(.3,1.4,.5,1);background:var(--g)}
+.photo:hover{transform:rotate(0) scale(1.02)}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo .lbl{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:700;color:var(--cream);background:rgba(42,10,18,.45);padding:4px 10px;border-radius:99px}
+.sticker{position:absolute;z-index:3;background:var(--cream);color:var(--red);font-family:Shrikhand,serif;font-size:22px;padding:10px 18px;border-radius:14px;transform:rotate(8deg);box-shadow:3px 4px 0 var(--wine);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.sticker:hover{transform:rotate(-4deg) scale(1.1)}
+/* marquee */
+.marq{overflow:hidden;padding:18px 0;background:var(--red)}
+.marq+.marq{padding-top:0}
+.row{display:flex;gap:18px;width:max-content;animation:mq 38s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:44s}
+.marq:hover .row{animation-play-state:paused}
+.row span{font-family:Shrikhand,serif;font-size:clamp(24px,3.4vw,40px);white-space:nowrap;background:var(--cream);color:var(--red);padding:6px 22px;border-radius:16px;transform:rotate(var(--r));transition:transform .35s,background .3s,color .3s}
+.row span:hover{transform:rotate(0) scale(1.08);background:#f2b705;color:var(--ink)}
+.row.rev span{background:none;color:var(--cream);border:2px solid var(--cream)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* posh */
+.posh-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.posh-head p{opacity:.88}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab{min-height:46px;padding:0 20px;border-radius:99px;border:2px solid var(--cream);background:none;color:var(--cream);font:700 15px "DM Sans",sans-serif;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.tab:hover{transform:translateY(-2px) rotate(-2deg)}
+.tab[aria-selected=true]{background:var(--cream);color:var(--wine)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);background:var(--cream);color:var(--ink);border-radius:30px;padding:clamp(24px,4vw,54px);animation:rise .55s cubic-bezier(.3,1.3,.5,1)}
+.panel[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(20px) rotate(-1deg)}}
+.panel h3{color:var(--red);margin-bottom:14px}
+.panel p{color:var(--mute)}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.panel li{padding:14px 16px 14px 48px;border:2px solid rgba(42,10,18,.12);border-radius:16px;position:relative;font-size:16px;transition:border-color .3s,transform .35s}
+.panel li:hover{border-color:var(--red);transform:translateX(4px)}
+.panel li::before{content:"✓";position:absolute;left:16px;top:13px;color:var(--red);font-weight:700}
+.panel li b{display:block}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px}
+.facts div{font-family:Shrikhand,serif;font-size:38px;color:var(--red);line-height:1}
+.facts small{display:block;font:500 13px "DM Sans",sans-serif;color:var(--mute);margin-top:6px}
+/* posh page */
+.teaser{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.ph-hero{padding-top:130px}
+.ph-hero h1{font-size:clamp(40px,6vw,76px)}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts-band{padding-block:clamp(44px,6vw,80px)}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.facts4 div{border:2px solid rgba(42,10,18,.12);border-radius:24px;padding:24px;transition:transform .4s cubic-bezier(.3,1.5,.5,1),border-color .3s}
+.facts4 div:hover{transform:rotate(-2deg) translateY(-4px);border-color:var(--red)}
+.facts4 b{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(40px,5vw,60px);color:var(--red);display:block;line-height:1}
+.facts4 span{color:var(--mute);font-size:15px;display:block;margin-top:8px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative}.ticks li::before{content:"✓";position:absolute;left:0;font-weight:700;color:#f2b705}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sv{background:#fffaf1;border:2px solid rgba(42,10,18,.1);border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s}
+.sv:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--red);box-shadow:6px 8px 0 var(--red)}
+.sv svg{width:62px;height:62px;background:var(--red);border-radius:18px;padding:6px}
+.sv h3{font-size:22px;color:var(--red)}
+.sv p{color:var(--mute);font-size:15px;flex:1}
+.sv a{font-weight:700;text-decoration:none;font-size:15px;align-self:start;border-bottom:2px solid currentColor;transition:color .3s}
+.sv a:hover{color:var(--red)}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:p}
+.proc div{counter-increment:p;padding:26px 22px;border-radius:24px;background:var(--red);color:var(--cream);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.proc div:hover{transform:rotate(0) translateY(-4px)}
+.proc div::before{content:counter(p);font-family:Shrikhand,serif;font-size:34px;display:block;color:#f2b705}
+.proc b{font-size:20px;display:block;margin:6px 0}
+.proc p{opacity:.88;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.gal .photo{aspect-ratio:3/4}
+.gal .photo:nth-child(odd){--r:-2deg}.gal .photo:nth-child(even){--r:2deg}
+.faqwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:start}
+details{background:var(--cream);color:var(--ink);border-radius:20px;margin-bottom:12px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+details:hover{transform:translateX(4px)}
+summary{cursor:pointer;list-style:none;padding:18px 56px 18px 22px;font-weight:700;font-size:18px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font-size:20px;transition:transform .35s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mute)}
+.links a.chip.on{background:var(--cream);color:var(--red)}
+nav.solid .links a.chip.on{background:var(--red);color:var(--cream);border-color:var(--red)}
+@media(max-width:900px){.ph-grid,.faqwrap{grid-template-columns:minmax(0,1fr)}.facts4,.svc,.proc,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc,.proc{grid-template-columns:minmax(0,1fr)}}
+/* POSH tab: calm, professional consultancy look (its own style, unlike the playful home page) */
+#poshpage{background:#fbf8f5;--pr:#7a0f2b}
+#poshpage h1,#poshpage h2,#poshpage h3,#poshpage .facts4 b,#poshpage .facts div,#poshpage .proc div::before,#poshpage .sticker{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.025em}
+#poshpage h1{font-size:clamp(38px,5vw,62px);line-height:1.06}
+#poshpage h2{font-size:clamp(32px,4vw,48px);line-height:1.1}
+#poshpage .hand{font:700 14px "DM Sans",sans-serif;opacity:.85;margin-bottom:14px}
+#poshpage .pattern{background-image:none}
+#poshpage .ph-hero{background:linear-gradient(120deg,#7a0f2b 0%,#b21236 70%,#c8304f 100%)}
+#poshpage .photo{--r:0deg!important;border-radius:20px;box-shadow:0 24px 50px -28px rgba(42,10,18,.45)}
+#poshpage .photo:hover{transform:scale(1.02)}
+#poshpage .sticker{font-size:14px;transform:none!important;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);border-radius:12px}
+#poshpage .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(42,10,18,.5)}
+#poshpage .facts-band{background:#fff;border-bottom:1px solid rgba(42,10,18,.08)}
+#poshpage .facts4 div{border:0;border-left:3px solid var(--red);border-radius:0;padding:6px 0 6px 20px}
+#poshpage .facts4 div:hover{transform:none}
+#poshpage .facts4 b{font-size:clamp(34px,4vw,48px)}
+#poshpage .wine{background:#2a0a12}
+#poshpage .sv{background:#fff;border:1px solid rgba(42,10,18,.08);box-shadow:0 12px 30px -22px rgba(42,10,18,.35)}
+#poshpage .sv:hover{transform:translateY(-6px);box-shadow:0 22px 40px -20px rgba(178,18,54,.35);border-color:rgba(178,18,54,.35)}
+#poshpage .sv svg{border-radius:14px}
+#poshpage .proc div{transform:none;background:#fff;color:var(--ink);border:1px solid rgba(42,10,18,.08);border-top:4px solid var(--red);border-radius:16px}
+#poshpage .proc div:hover{transform:translateY(-4px)}
+#poshpage .proc div::before{color:var(--red);font-size:28px}
+#poshpage .proc p{color:var(--mute)}
+#poshpage .marq{background:#2a0a12}
+#poshpage .row span{transform:none;font-family:"DM Sans",sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,26px);background:none;color:var(--cream);border:1px solid rgba(246,234,215,.3)}
+#poshpage #pfaq{background:#fff;color:var(--ink)}
+#poshpage details{background:#fbf8f5;border:1px solid rgba(42,10,18,.08)}
+#poshpage details:hover{transform:none;border-color:rgba(178,18,54,.35)}
+#poshpage .tab:hover{transform:translateY(-2px)}
+#poshpage .panel{border-radius:20px}
+#poshpage .rv{transform:translateY(24px)}#poshpage .rv.in{transform:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px) rotate(1deg);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.3,1.3,.5,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero .bottom,.def,.steps,.posh-head,.panel,.comm,.loc{grid-template-columns:minmax(0,1fr)}
+  .count{justify-content:flex-start}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links a:not(.chip){display:none}
+}
+@media(max-width:600px){
+  .tiles,.hours,form{grid-template-columns:minmax(0,1fr)}
+  .count div{min-width:64px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}#curtain{display:none}
+}
+
+:root{--red:#ff5a1f;--wine:#111;--cream:#efede8;--cream2:#e4e1da;--ink:#111;--mute:rgba(17,17,17,.62);--acc:#ff5a1f;--bg:#efede8;--line:rgba(17,17,17,.14)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700}
+.dsp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0}
+.wrap{max-width:1320px}
+.sec{padding:clamp(80px,10vw,150px) max(4vw,16px)}
+.lbl2{font:600 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.lbl2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+
+/* top bar */
+#nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:18px;padding:16px max(4vw,16px);mix-blend-mode:normal;transition:transform .5s cubic-bezier(.7,0,.2,1),background .3s}
+#nav.hide{transform:translateY(-110%)}
+#nav.solid,#nav:has(.chip.on){background:rgba(239,237,232,.92);backdrop-filter:blur(10px)}
+.logo2{font:400 28px Anton,sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+.logo2 span{color:var(--acc)}
+.links{display:flex;gap:4px;margin-left:24px;flex-wrap:wrap}
+.links a{text-decoration:none;font:600 15px Inter,sans-serif;padding:8px 12px;position:relative;overflow:hidden;display:inline-block}
+.links a b{display:block;font-weight:600;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.links a b::after{content:attr(data-t);position:absolute;left:0;top:100%;color:var(--acc)}
+.links a:hover b{transform:translateY(-100%)}
+.links a.chip{border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px}
+.links a.chip.on{background:var(--ink);color:var(--bg)}
+.hrs2{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.talk{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font:700 15px Inter,sans-serif;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .4s}
+.talk::before{content:"";position:absolute;inset:0;background:var(--acc);z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.talk:hover::before{transform:scaleX(1);transform-origin:left}
+.talk i{width:8px;height:8px;border-radius:50%;background:var(--acc);transition:background .3s,transform .4s}
+.talk:hover i{background:var(--bg);transform:scale(1.5)}
+.talk.big{min-height:64px;padding:0 34px;font-size:18px}
+.talk.lt{background:var(--bg);color:var(--ink)}
+.talk:focus-visible,.links a:focus-visible,.drawer button:focus-visible,.faq2 summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:120;pointer-events:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .5s}
+.drawer .pnl{position:absolute;top:10px;right:10px;bottom:10px;width:min(560px,calc(100% - 20px));background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(24px,4vw,44px);overflow:auto;transform:translateX(110%);transition:transform .7s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;gap:22px}
+.drawer.open{pointer-events:auto}.drawer.open .scrim{opacity:1}.drawer.open .pnl{transform:none}
+.drawer .x{align-self:flex-end;background:none;border:1.5px solid rgba(239,237,232,.4);color:var(--bg);border-radius:99px;padding:8px 18px;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.drawer .x:hover{background:var(--bg);color:var(--ink)}
+.drawer h2{font-size:clamp(48px,7vw,84px)}
+.mails{display:grid;gap:12px}
+.mails div{border-top:1px solid rgba(239,237,232,.2);padding-top:12px}
+.mails small{display:block;opacity:.6;font-size:13px}
+.mails b{font-size:20px}
+.f3{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.f3 .full{grid-column:1/-1}
+.f3 label{font-size:13px;display:grid;gap:6px;opacity:.9}
+.f3 input,.f3 select,.f3 textarea{font:16px Inter,sans-serif;color:var(--bg);background:rgba(239,237,232,.08);border:1.5px solid rgba(239,237,232,.18);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .3s}
+.f3 input:focus,.f3 select:focus,.f3 textarea:focus,.f3 input:hover,.f3 textarea:hover,.f3 select:hover{border-color:var(--acc);outline:none}
+.f3 select option{color:#111}
+.f3 textarea{min-height:100px;resize:vertical}
+#sent{color:var(--acc);font-weight:600}
+.socs{display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
+.socs a{text-decoration:none;opacity:.8;transition:opacity .3s,color .3s}.socs a:hover{opacity:1;color:var(--acc)}
+
+/* hero */
+.hero3{padding:clamp(120px,14vw,170px) max(4vw,16px) 40px}
+.hero3 h1{font-size:clamp(64px,15.5vw,250px);margin-top:18px}
+.hero3 h1 .ln{display:block;overflow:hidden}
+.hero3 h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.9,.1,1)}
+.hero3 h1 .ln:nth-child(2) span{transition-delay:.12s}
+body.ready .hero3 h1 .ln span{transform:none}
+.hero3 h1 em{font-style:normal;color:var(--acc)}
+.hsub{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end;margin-top:28px}
+.hsub p{max-width:46ch;font-size:19px}
+.reel{padding:0 max(4vw,16px)}
+.reelbox{position:relative;height:min(86svh,820px);border-radius:var(--rad,28px);overflow:hidden;background:#111;transform:scale(var(--sc,.9));transform-origin:center top;will-change:transform}
+.reelbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.reelbox .tag{position:absolute;left:20px;bottom:18px;color:var(--bg);font-size:12px;opacity:.7}
+.reelbox .play{position:absolute;right:22px;bottom:18px;color:var(--bg);font:400 clamp(28px,4vw,52px) Anton,sans-serif;text-transform:uppercase}
+
+/* ticker */
+.tick3{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;margin-top:clamp(60px,8vw,110px)}
+.tick3 .row3{display:flex;width:max-content;animation:mq 28s linear infinite}
+.tick3 span{font:400 clamp(40px,6vw,88px)/1 Anton,sans-serif;text-transform:uppercase;padding-right:.4em;white-space:nowrap;display:flex;align-items:center;gap:.4em}
+.tick3 span::after{content:"";width:.3em;height:.3em;border-radius:50%;background:var(--acc)}
+.tick3:hover .row3{animation-play-state:paused}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,100px)}
+.about .big2{font-size:clamp(26px,3.2vw,44px);line-height:1.18;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.about .big2 .w2{opacity:.15;transition:opacity .4s}
+.about .big2 .w2.on{opacity:1}
+.tags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.tags3 div{border-top:1px solid var(--ink);padding-top:16px}
+.tags3 b{font:400 clamp(26px,2.6vw,36px)/1 Anton,sans-serif;text-transform:uppercase;display:block;margin-bottom:8px}
+.tags3 p{color:var(--mute);font-size:15px}
+
+/* showreel grid */
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start}
+.shot{position:relative;border-radius:20px;overflow:hidden;background:var(--g);background-size:200% 200%;animation:drift 12s ease-in-out infinite alternate}
+.shot svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.9,.1,1)}
+.shot:hover svg{transform:scale(1.08)}
+.shot span{position:absolute;left:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.3);padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.shot.clip{clip-path:inset(18% 0 0 0 round 20px);transition:clip-path 1.4s cubic-bezier(.2,.9,.1,1)}
+.shot.clip.in{clip-path:inset(0 0 0 0 round 20px)}
+@keyframes drift{to{background-position:100% 100%}}
+
+/* programs list */
+.plist{border-top:1px solid var(--ink);margin-top:40px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--ink);text-decoration:none;position:relative;overflow:hidden;isolation:isolate}
+.prow::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.prow:hover::before{transform:scaleY(1)}
+.prow:hover{color:var(--bg)}
+.prow h3{font:400 clamp(40px,6.4vw,100px)/.95 Anton,sans-serif;text-transform:uppercase;transition:transform .55s cubic-bezier(.7,0,.2,1),color .3s;padding-left:4px}
+.prow:hover h3{transform:translateX(clamp(10px,2vw,30px));color:var(--acc)}
+.prow small{font-size:14px;font-weight:600;padding-right:8px;white-space:nowrap}
+.peek{position:fixed;left:0;top:0;z-index:50;width:clamp(200px,22vw,320px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .3s,transform .45s cubic-bezier(.3,1.4,.5,1);background:var(--g)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek svg{position:absolute;inset:0;width:100%;height:100%}
+.seeall{display:inline-flex;margin-top:30px}
+
+/* services */
+.svc2{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(30px,6vw,100px)}
+.slist{border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:3ch minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .45s cubic-bezier(.7,0,.2,1)}
+.srow:hover{padding-left:16px}
+.srow i{font-style:normal;font-size:13px;color:var(--mute);padding-top:10px}
+.srow b{font:400 clamp(30px,3.6vw,52px)/1 Anton,sans-serif;text-transform:uppercase;display:block;transition:color .3s}
+.srow:hover b{color:var(--acc)}
+.srow p{color:var(--mute);margin-top:6px;max-width:52ch}
+
+/* values (testimonial style) */
+.vals{display:grid;gap:clamp(40px,6vw,80px);margin-top:50px}
+.val{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1100px}
+.val:nth-child(even){margin-left:auto;text-align:right}
+.val q{font:400 clamp(36px,5.4vw,80px)/.98 Anton,sans-serif;text-transform:uppercase;quotes:none}
+.val .who{display:flex;align-items:center;gap:14px}
+.val:nth-child(even) .who{justify-content:flex-end}
+.val .av{width:56px;height:56px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.val:hover .av{transform:rotate(-20deg) scale(1.1)}
+.val .av svg{width:70%;height:70%}
+.val .who small{display:block;color:var(--mute)}
+
+/* faq */
+.faq3{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,100px)}
+.faq2 details{border-bottom:1px solid var(--line)}
+.faq2 summary{list-style:none;cursor:pointer;padding:24px 56px 24px 0;font-size:clamp(19px,1.8vw,24px);font-weight:600;position:relative;transition:color .3s}
+.faq2 summary::-webkit-details-marker{display:none}
+.faq2 summary:hover{color:var(--acc)}
+.faq2 summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;translate:0 -50%;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.faq2 details[open] summary::after{transform:rotate(135deg);color:var(--acc)}
+.faq2 details p{padding:0 0 24px;color:var(--mute);max-width:62ch}
+
+/* footer */
+footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) max(4vw,16px) 30px;position:relative;overflow:hidden;border-radius:28px 28px 0 0}
+.f26 .dsp.huge{font-size:clamp(70px,17vw,280px)}
+.f26 .dsp.huge span{color:var(--acc)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:60px;border-top:1px solid rgba(239,237,232,.2);padding-top:30px;font-size:15px}
+.fcols small{display:block;opacity:.55;margin-bottom:10px;font-size:13px}
+.fcols a{display:block;text-decoration:none;opacity:.85;padding:3px 0;transition:opacity .3s,color .3s,transform .3s}
+.fcols a:hover{opacity:1;color:var(--acc);transform:translateX(4px)}
+.ftex{position:absolute;right:-6vw;bottom:-8vw;width:40vw;opacity:.08;pointer-events:none}
+.fbase2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:50px;font-size:13px;opacity:.6}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* preloader */
+#pre2{position:fixed;inset:0;z-index:300;background:var(--ink);color:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;padding:max(4vw,16px);transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#pre2.go{transform:translateY(-100%)}
+#pre2 b{font:400 clamp(80px,18vw,260px)/.85 Anton,sans-serif}
+#pre2 span{font:400 clamp(28px,4vw,52px) Anton,sans-serif;text-transform:uppercase}
+
+/* POSH tab re-tint to match */
+#poshpage{background:var(--bg)}
+#poshpage .ph-hero{background:var(--ink)!important;color:var(--bg)}
+#poshpage .wine,#poshpage .marq{background:#1c1c1c!important}
+#poshpage #pfaq{background:#fff}
+#poshpage .panel{background:var(--bg)}
+#poshpage .btn.solid{background:var(--acc);border-color:var(--acc);color:#111}
+#poshpage .sticker{background:var(--acc);color:#111}
+#poshpage{padding-top:0}
+
+@media(max-width:900px){
+  .hrs2{display:none}
+  .links a:not(.chip){display:none}
+  .about,.svc2,.faq3{grid-template-columns:minmax(0,1fr)}
+  .tags3{grid-template-columns:minmax(0,1fr)}
+  .shots>*{grid-column:span 6!important;margin-top:0!important}
+  .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .peek{display:none}
+}
+@media(max-width:600px){
+  .shots>*{grid-column:1/-1!important}
+  .f3{grid-template-columns:minmax(0,1fr)}
+  .reelbox{height:60svh}
+  .talk.top{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){#pre2{display:none}.hero3 h1 .ln span{transform:none}.reelbox{transform:none}.shot{animation:none}.shot.clip{clip-path:none}}
+
+/* shared with POSH tab */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.head p{max-width:46ch;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.9,.1,1)}
+.photo:hover .ph-img,.cut:hover .ph-img,.card2:hover .ph-img,.shot:hover .ph-img,.big .pic:hover .ph-img{transform:scale(1.06)}
+.av{position:relative;overflow:hidden}
+.peek .ph-img{transition:none}
+</style>
+</head>
+<body>
+<div id="pre2" aria-hidden="true"><span>Go-Pal</span><b id="pct2">0</b></div>
+
+<header id="nav">
+  <a class="logo2" href="#top">Go<span>-</span>Pal</a>
+  <nav class="links" aria-label="Main">
+    <a href="#programs"><b data-t="Programs">Programs</b></a>
+    <a href="#about"><b data-t="About us">About us</b></a>
+    <a href="#posh" class="chip">POSH</a>
+  </nav>
+  <a class="talk top" href="#contact"><i></i>Let's talk</a>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <aside class="pnl" role="dialog" aria-modal="true" aria-labelledby="dtitle" id="contact">
+    <button class="x" data-close>Close</button>
+    <h2 class="dsp" id="dtitle">Let's talk</h2>
+    <div class="mails">
+      <div><small>Email us</small><b><a href="mailto:support@go-pal.org" style="text-decoration:none">support@go-pal.org</a></b></div>
+      <div><small>Phone</small><b><a href="tel:+919187853643" style="text-decoration:none">+91 91878 53643</a></b></div>
+      <div><small>Instagram</small><b><a href="https://www.instagram.com/connect.gopal/" target="_blank" rel="noopener" style="text-decoration:none">@connect.gopal</a></b></div>
+    </div>
+    <form id="form" class="f3">
+      <label>Name<input id="f-name" required autocomplete="name"></label>
+      <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
+      <label class="full">I'm interested in<select id="f-topic"><option>General enquiry</option><option>Volunteering</option><option>Donating</option><option>POSH training or compliance</option><option>Partnership</option><option>Something else</option></select></label>
+      <label class="full">Message<textarea id="f-msg"></textarea></label>
+      <div class="full" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="talk lt" type="submit"><i></i>Send</button><span id="sent" role="status"></span></div>
+    </form>
+      </aside>
+</div>
+
+<main id="home">
+<section class="hero3" id="top">
+  <span class="lbl2 rv">Global Organization for People's Advancement in Life</span>
+  <h1 class="dsp" aria-label="People first, always forward"><span class="ln"><span>People first.</span></span><span class="ln"><span>Always <em>forward.</em></span></span></h1>
+  <div class="hsub">
+    <p class="rv">Go-Pal works with communities to open doors: through awareness, learning and opportunity, so more people can live fuller, more confident lives.</p>
+    <a class="talk big rv" href="#contact" data-topic="Volunteering"><i></i>Get involved</a>
+  </div>
+</section>
+
+<section class="reel" aria-label="Showreel">
+  <div class="reelbox" id="reelbox"><canvas id="net" aria-hidden="true"></canvas><span class="tag">Animated network of people (a real video can go here)</span><span class="play">Our story</span></div>
+</section>
+
+<div class="tick3" aria-hidden="true"><div class="row3" id="tk3"></div></div>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about">
+      <span class="lbl2 rv">About us</span>
+      <p class="big2" id="big2">Go-Pal is a global organization for people's advancement in life. We show up where people need a hand, whether that means learning something new, finding their voice or building a better livelihood. Our work keeps growing with the communities we serve.</p>
+    </div>
+    <div class="tags3">
+      <div class="rv"><b>Listen first</b><p>Every program starts with what people tell us they need.</p></div>
+      <div class="rv" style="--d:.08s"><b>Learn together</b><p>Knowledge shared in plain words and local languages.</p></div>
+      <div class="rv" style="--d:.16s"><b>Go further</b><p>Practical support that turns ideas into real change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-label="Moments">
+  <div class="wrap shots" id="shots"></div>
+  <p class="small wrap" style="margin-top:16px">Stock photos from Unsplash, to swap for Go-Pal's own.</p>
+</section>
+
+<section class="sec" id="programs" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <h2 class="dsp rv" style="font-size:clamp(48px,8vw,130px)">Selected programs</h2>
+      <p class="rv">A few of the ways we show up for people. The list keeps growing.</p>
+    </div>
+    <div class="plist" id="plist"></div>
+    <a class="talk seeall rv" href="#contact" data-topic="General enquiry"><i></i>Ask about our work</a>
+  </div>
+</section>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<section class="sec" id="services" style="background:#fff">
+  <div class="wrap svc2">
+    <div>
+      <span class="lbl2 rv">What we do</span>
+      <h2 class="dsp rv" style="font-size:clamp(48px,6vw,96px);margin-top:16px">Many causes. One direction.</h2>
+    </div>
+    <div class="slist" id="slist"></div>
+  </div>
+</section>
+
+<section class="sec" id="values">
+  <div class="wrap">
+    <span class="lbl2 rv">What we believe</span>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="sec" id="questions" style="padding-top:0">
+  <div class="wrap faq3">
+    <div>
+      <span class="lbl2 rv">FAQ</span>
+      <h2 class="dsp rv" style="font-size:clamp(48px,6vw,96px);margin-top:16px">Good questions</h2>
+    </div>
+    <div class="faq2" id="faq2"></div>
+  </div>
+</section>
+</main>
+
+<main id="poshpage" hidden>
+<section class="band red pattern ph-hero">
+  <div class="wrap ph-grid">
+    <div>
+      <p class="hand rv">Go-Pal POSH</p>
+      <h1 class="rv" style="--d:.05s">Making workplaces safer, one team at a time.</h1>
+      <p class="rv" style="--d:.1s;margin:18px 0 28px;max-width:54ch;opacity:.92">The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 asks every employer in India, whatever its size or sector, to prevent harassment and to resolve complaints fairly. Go-Pal helps you do both, from setting up your Internal Committee to training every employee.</p>
+      <div class="cta rv" style="--d:.15s"><a class="btn solid" href="#contact" data-topic="POSH training or compliance">Book a POSH session <span class="ar">→</span></a><a class="btn" href="#pe-learn">Online course</a></div>
+    </div>
+    <div class="rv" style="position:relative;--d:.15s">
+      <div class="photo" style="aspect-ratio:4/5;--g:linear-gradient(160deg,#ff7a45,#111111)" id="poshpic"></div>
+      <div class="sticker" style="left:-14px;bottom:30px;transform:rotate(-6deg)">POSH Act, 2013</div>
+    </div>
+  </div>
+</section>
+
+<section class="band facts-band">
+  <div class="wrap facts4" id="pfacts"></div>
+</section>
+
+<section class="band wine" id="pe-learn">
+  <div class="wrap ph-grid">
+    <div class="rv" style="position:relative">
+      <div class="photo" style="aspect-ratio:5/4;--r:-2deg;--g:linear-gradient(135deg,#ff5a1f,#ffcf3f)" id="learnpic"></div>
+      <div class="sticker" style="right:-8px;top:-14px">Self-paced</div>
+    </div>
+    <div>
+      <h2 class="rv">Go-Pal POSH eLearn</h2>
+      <p class="rv" style="--d:.08s;margin:14px 0 22px;opacity:.9">An online course for teams that can't all be in one room. Short video lessons, real workplace scenarios and quick checks, with a completion certificate for your records.</p>
+      <ul class="ticks rv" style="--d:.12s"><li>Available in English and Hindi, with more languages planned</li><li>Runs on our portal or inside your own learning system (SCORM)</li><li>Progress reports for HR, ready for your annual POSH report</li></ul>
+      <p class="note" style="color:inherit;opacity:.75">Course details are a proposed outline for this draft.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pservices">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Our POSH services</h2>
+      <p class="rv" style="--d:.1s">Everything an organisation needs to meet the Act, from first policy to annual report. Pick one, or let us handle the whole cycle.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band wine" id="punderstand">
+  <div class="wrap">
+    <div class="posh-head">
+      <h2 class="rv">Understand POSH</h2>
+      <p class="rv" style="--d:.1s">A plain-language guide to what the law asks, and what to do if something has happened to you.</p>
+    </div>
+    <div class="tabs rv" role="tablist" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<section class="band" id="pprocess">
+  <div class="wrap">
+    <h2 class="rv">How we work with you</h2>
+    <div class="proc" id="proc"></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="row" id="r3"></div></div>
+
+<section class="band" id="ptrain">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Recent trainings</h2>
+      <p class="rv" style="--d:.1s">Snapshots from sessions with teams, committees and campuses.</p>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="note">Stock photos from Unsplash, to swap for real training photos.</p>
+  </div>
+</section>
+
+<section class="band red pattern" id="pfaq">
+  <div class="wrap faqwrap">
+    <h2 class="rv">POSH questions, answered</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band" id="pcta">
+  <div class="wrap teaser">
+    <div>
+      <h2 class="rv" style="color:var(--red)">Bring POSH training to your team</h2>
+      <p class="rv" style="--d:.08s;margin-top:12px;color:var(--mute);max-width:52ch">Tell us your team size and where you are. We'll suggest the right mix of training, committee support and compliance help.</p>
+    </div>
+    <a class="btn rd rv" style="--d:.15s" href="#contact" data-topic="POSH training or compliance">Talk to our POSH team <span class="ar">→</span></a>
+  </div>
+</section>
+</main>
+
+
+
+<footer class="f26">
+  <div class="wrap" style="position:relative">
+    <div class="dsp huge rv">Let's do<br>good <span>together</span></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px" class="rv"><a class="talk big lt" href="#contact"><i></i>Let's talk</a><a class="talk big" style="border:1.5px solid rgba(239,237,232,.4)" href="#contact" data-topic="Donating"><i></i>Donate</a></div>
+    <div class="fcols">
+      <div><small>Contact</small><a href="mailto:support@go-pal.org">support@go-pal.org</a><a href="tel:+919187853643">+91 91878 53643</a></div>
+      <div><small>Menu</small><a href="#programs">Programs</a><a href="#about">About us</a><a href="#posh">POSH</a><a href="#questions">FAQ</a></div>
+      <div><small>Social</small><a href="https://www.instagram.com/connect.gopal/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><small>Location</small><span style="opacity:.85">Bengaluru</span></div>
+    </div>
+    <div class="fbase2"><span>© 2026 Go-Pal · Global Organization for People's Advancement in Life</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
+  </div>
+  <svg class="ftex" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#efede8" stroke-width="1.2"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="36"/><path d="M4 100h192M100 4v192M32 32l136 136M168 32L32 168"/></g></svg>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const C="#f6ead7";
+const rot=i=>["-3deg","2deg","-1deg","3deg"][i%4];
+const fill=a=>{const h=a.map((w,i)=>`<span style="--r:${rot(i)}">${w}</span>`).join("");return h+h};
+
+// top bar + scroll effects
+const nav=$("#nav"),reelbox=$("#reelbox");let lastY=scrollY;
+const onS=()=>{
+  const y=scrollY;nav.classList.toggle("hide",y>lastY&&y>300);nav.classList.toggle("solid",y>40);lastY=y;
+  if(!reduce&&reelbox.offsetParent){const r=reelbox.getBoundingClientRect();const k=Math.min(1,Math.max(0,1-(r.top-80)/(innerHeight*.7)));reelbox.style.setProperty("--sc",(.9+.1*k).toFixed(4));reelbox.style.setProperty("--rad",(28*(1-k)).toFixed(1)+"px")}
+  if(big2.offsetParent){const r=big2.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=reduce?words.length:Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle("on",i<n))}
+};
+const big2=$("#big2");
+big2.innerHTML=big2.textContent.split(" ").map(w=>`<span class="w2">${w}</span>`).join(" ");
+const words=[...big2.querySelectorAll(".w2")];
+addEventListener("scroll",onS,{passive:true});
+
+// hand-drawn style illustrations (cream line art)
+const st=`fill="none" stroke="${C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+const ill={
+ megaphone:`<g ${st}><path d="M70 160 L70 120 L190 70 L190 210 L70 160Z"/><path d="M70 120 L45 122 Q35 140 45 158 L70 160"/><path d="M95 168 L110 225 L135 222 L122 178"/><path d="M215 110 Q235 140 215 170"/><path d="M232 92 Q265 140 232 188"/></g>`,
+ people:`<g ${st}><circle cx="100" cy="95" r="24"/><circle cx="190" cy="105" r="22"/><path d="M58 230 Q60 140 100 135 Q140 140 142 230"/><path d="M150 230 Q152 150 190 145 Q228 150 230 230"/><path d="M130 175 Q145 165 160 175"/></g>`,
+ receipt:`<g ${st}><path d="M90 50 L210 50 L210 240 L195 228 L180 240 L165 228 L150 240 L135 228 L120 240 L105 228 L90 240Z"/><path d="M110 85 H190 M110 115 H170 M110 145 H190 M110 175 H150"/><circle cx="185" cy="200" r="10"/></g>`,
+ desk:`<g ${st}><path d="M40 190 H260 M60 190 V240 M240 190 V240"/><circle cx="150" cy="95" r="26"/><path d="M110 190 Q112 130 150 125 Q188 130 190 190"/><path d="M200 160 L235 160 L235 190"/><path d="M70 165 h40 v25 h-40z"/></g>`,
+ phone:`<g ${st}><rect x="100" y="45" width="100" height="190" rx="16"/><path d="M135 215 h30"/><path d="M125 100 h50 M125 125 h35"/><path d="M190 150 l40 -10 l-5 40 z"/><circle cx="150" cy="170" r="14"/></g>`,
+ growth:`<g ${st}><path d="M150 240 V120"/><path d="M150 160 Q100 160 90 110 Q140 105 150 150"/><path d="M150 135 Q200 130 210 80 Q160 80 150 125"/><path d="M90 240 H210"/><circle cx="150" cy="95" r="6"/></g>`,
+ shield:`<g ${st}><path d="M150 45 L230 75 Q230 180 150 235 Q70 180 70 75 Z"/><path d="M115 140 L142 167 L190 115"/></g>`,
+ hands:`<g ${st}><path d="M60 190 Q90 150 130 160 L180 175 Q195 182 185 195 L140 192"/><path d="M60 190 L40 220"/><path d="M240 120 Q210 155 170 148 L130 135 Q115 128 125 115 L165 118"/><path d="M240 120 L260 90"/><path d="M150 70 l10 -20 M175 80 l18 -12 M125 80 l-12 -16"/></g>`,
+ map:`<g fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"><path d="M-10 90 Q80 70 150 120 T310 100" stroke-width="10" stroke="#f6ead7"/><path d="M-10 90 Q80 70 150 120 T310 100"/><path d="M60 -10 Q90 120 70 310" stroke-width="8" stroke="#f6ead7"/><path d="M60 -10 Q90 120 70 310"/><path d="M200 -10 Q190 150 240 310" stroke-width="8" stroke="#f6ead7"/><path d="M200 -10 Q190 150 240 310"/><path d="M-10 220 Q150 200 310 250" stroke-dasharray="2 10"/></g><g><path d="M150 175 c-22 -30 -32 -45 -32 -60 a32 32 0 0 1 64 0 c0 15 -10 30 -32 60z" fill="#ff5a1f"/><circle cx="150" cy="115" r="11" fill="#f6ead7"/></g>`
+};
+const svg=k=>`<svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ill[k]}</svg>`;
+
+// posh
+const posh=[
+ {id:"overview",t:"Overview",h:"What the POSH Act asks of employers",p:"The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 applies to every workplace, whatever its size or sector. Employers must prevent harassment, provide a way to complain and act on complaints fairly.",l:[["Prevent","A clear policy, awareness and a respectful culture."],["Prohibit","Defined conduct that is not acceptable, communicated to all."],["Redress","A trained committee and a fair, time-bound inquiry."]]},
+ {id:"committee",t:"Internal Committee",h:"Setting up and strengthening your IC",p:"Every organisation with ten or more employees must form an Internal Committee. We help you constitute it correctly and give members the confidence to run fair inquiries.",l:[["Constitution","Presiding officer, members and an external member, as the Act requires."],["External member empanelment","Experienced, independent members for your committee."],["Inquiry support","Guidance on notices, hearings, evidence and reports."]]},
+ {id:"training",t:"Training",h:"Awareness that actually lands",p:"Interactive, scenario-led sessions tailored to your teams, in person or online, and in local languages.",l:[["Employee awareness","What harassment is, how to report it and how to be a good bystander."],["Managers and leaders","Spotting early signs, responding well and avoiding retaliation."],["IC member training","Law, procedure, interviewing skills and writing sound findings."]]},
+ {id:"compliance",t:"Compliance",h:"Policies, reports and records in order",p:"We review where you stand and close the gaps, so you are ready for inspections and, more importantly, for your people.",l:[["Policy drafting","A clear, readable POSH policy aligned to the Act and your context."],["Annual report","Help preparing the annual report your IC must file."],["Gap review","A check of notices, records, training logs and committee terms."]]},
+ {id:"concern",t:"Raise a concern",h:"If something has happened to you",p:"You are not alone, and it is not your fault. You can go to your workplace Internal Committee, or to the Local Committee in your district if there is no IC or the complaint is against the employer.",l:[["Talk to us confidentially","We can explain your options before you decide anything."],["Timelines","Complaints are generally filed within three months of the incident."],["Emergency","If you are in danger right now, call 112 (India)."]]}
+];
+$("#tabs").innerHTML=posh.map((x,i)=>`<button class="tab" role="tab" id="tab-${x.id}" aria-controls="pn-${x.id}" aria-selected="${i==0}" tabindex="${i?-1:0}">${x.t}</button>`).join("");
+$("#panels").innerHTML=posh.map((x,i)=>`<div class="panel" role="tabpanel" id="pn-${x.id}" aria-labelledby="tab-${x.id}" ${i?"hidden":""}><div><h3>${x.h}</h3><p>${x.p}</p>${i==0?`<div class="facts"><div>2013<small>Year the Act was passed</small></div><div>10+<small>Employees: IC required</small></div><div>90<small>Days to finish an inquiry</small></div></div>`:""}<div style="margin-top:24px"><a class="btn rd" href="#contact" data-topic="POSH training or compliance">Talk to our POSH team <span class="ar">→</span></a></div></div><ul>${x.l.map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join("")}</ul></div>`).join("");
+const tabs=[...document.querySelectorAll(".tab")];
+const pick=t=>tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on});
+tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){const n=tabs[(i+(e.key=="ArrowRight"?1:-1)+tabs.length)%tabs.length];pick(n);n.focus()}}});
+
+// form
+document.addEventListener("click",e=>{const a=e.target.closest("[data-topic]");if(a)$("#f-topic").value=a.dataset.topic});
+$("#form").addEventListener("submit",e=>{e.preventDefault();$("#sent").textContent="Thanks, "+($("#f-name").value.split(" ")[0]||"friend")+". This is a preview, so nothing was sent yet."});
+
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+// ===== POSH page =====
+$("#poshpic").innerHTML=svg("shield")+``;
+$("#learnpic").innerHTML=svg("phone")+``;
+$("#pfacts").innerHTML=[["2013","Year the POSH Act was passed"],["10+","Employees: Internal Committee required"],["3 mo","Time to file a complaint, extendable by 3 more"],["90","Days for the committee to complete an inquiry"]].map(([b,t],i)=>`<div class="rv" style="--d:${i*.07}s"><b>${b}</b><span>${t}</span></div>`).join("");
+const svcS=`fill="none" stroke="#f6ead7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"`;
+const svcs=[
+ ["External member","Experienced, independent professionals to serve as the external member on your Internal Committee.","people"],
+ ["Policy drafting","A clear, readable POSH policy written for your organisation, then rolled out to every team.","receipt"],
+ ["Annual reporting","We help your committee prepare and file the annual report the Act requires.","growth"],
+ ["IC member training","Law, procedure, interviewing and fair findings, so your committee can act with confidence.","shield"],
+ ["Employee training","Interactive sessions on what harassment is, how to report it and how to be a good bystander.","megaphone"],
+ ["Awareness programs","Posters, campaigns and short sessions that keep respect visible all year.","hands"],
+ ["Consultation","Advice on tricky cases, gaps in your setup or a change in your organisation.","desk"],
+ ["Complaint inquiry support","Guidance for committees through notices, hearings, evidence and the final report.","phone"]
+];
+$("#svc").innerHTML=svcs.map(([h,p,i],k)=>`<article class="sv rv" style="--d:${(k%4)*.07}s"><svg viewBox="0 0 300 280" aria-hidden="true">${ill[i].replace(st,svcS)}</svg><h3>${h}</h3><p>${p}</p><a href="#contact" data-topic="POSH training or compliance">Ask about this →</a></article>`).join("");
+$("#proc").innerHTML=[["Assess","We review your policy, committee, records and training so far.","-2deg"],["Set up","We constitute or refresh your Internal Committee and policy.","1.5deg"],["Train","Sessions for employees, managers and committee members.","-1deg"],["Review","An annual check-in and help with your annual report.","2deg"]].map(([b,t,r],i)=>`<div class="rv" style="--r:${r};--d:${i*.08}s"><b>${b}</b><p>${t}</p></div>`).join("");
+$("#r3").innerHTML=fill(["Respect at work","Safe to speak","Fair inquiries","Zero tolerance","Trained committees","Aware teams"]);
+$("#gal").innerHTML=[["shield","linear-gradient(160deg,#ff5a1f,#111111)","IC training"],["people","linear-gradient(160deg,#ff8a3d,#2a2a2a)","Employee session"],["megaphone","linear-gradient(160deg,#3a3a3a,#111111)","Campus awareness"],["hands","linear-gradient(160deg,#ff5a1f,#ffcf3f)","Leadership workshop"]].map(([i,g,l],k)=>`<div class="photo rv" style="--g:${g};--d:${k*.08}s">${svg(i)}<span class="lbl">${l}</span></div>`).join("");
+const faqs=[
+ ["Who does the POSH Act protect?","It protects women at the workplace, including employees, interns, trainees, contract workers and visitors. Many organisations choose to make their own policy gender-neutral as well."],
+ ["Does every organisation need an Internal Committee?","Every employer with ten or more employees must set up an Internal Committee at each office or unit. It needs a senior woman as presiding officer, at least two employee members and one external member, and at least half its members must be women."],
+ ["What if we have fewer than ten employees?","Complaints from smaller workplaces, or against the employer, go to the Local Committee set up by the District Officer."],
+ ["How long does someone have to file a complaint?","Within three months of the incident, or of the last incident in a series. The committee can extend this by another three months if there was a good reason for the delay."],
+ ["Is a complaint kept confidential?","Yes. The Act forbids publishing the identity of the complainant, the respondent, witnesses and the details of the inquiry."],
+ ["Can a complaint be settled without an inquiry?","At the complainant's request, the committee can try conciliation first. Money cannot be the basis of a settlement."],
+ ["What happens if an employer doesn't comply?","Penalties start at up to ₹50,000. Repeat violations can bring higher fines and cancellation of a business licence or registration."]
+];
+$("#faq").innerHTML=faqs.map(([q,a],i)=>`<details class="rv" style="--d:${i*.05}s" ${i?"":"open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+
+// ===== router: #posh shows the POSH page =====
+const home=$("#home"),pp=$("#poshpage"),chip=$(".links .chip");
+const route=()=>{
+  const h=location.hash.slice(1),isP=h==="posh"||(h&&pp.querySelector("#"+CSS.escape(h))&&!home.querySelector("#"+CSS.escape(h)));
+  const wasP=!pp.hidden;
+  home.hidden=isP;pp.hidden=!isP;chip.classList.toggle("on",isP);
+  if(isP&&h==="posh"){scrollTo({top:0,behavior:wasP?"smooth":"instant"})}
+  else if(!isP&&wasP){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView():scrollTo(0,0))}
+  onS();
+};
+addEventListener("hashchange",route);route();
+
+
+
+// ===== home (studio style) =====
+const gs=`fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
+const ws=`fill="none" stroke="#efede8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"`;
+const svgC=(k,s)=>`<svg viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ill[k].replace(st,s)}</svg>`;
+
+$("#tk3").innerHTML=(t=>t+t)(["Awareness","Education","Empowerment","Community","Go further"].map(w=>`<span>${w}</span>`).join(""));
+
+const shots=[
+ ["1/span 7","16/10","linear-gradient(120deg,#ff5a1f,#ffb08f,#ff5a1f)","megaphone",ws,"Awareness drive",0],
+ ["8/span 5","4/5","linear-gradient(120deg,#1c1c1c,#3a3a3a,#1c1c1c)","people",ws,"Community meet","90px"],
+ ["2/span 4","1/1","linear-gradient(120deg,#e4e1da,#cfc9bd,#e4e1da)","receipt",gs,"Learning session","-40px"],
+ ["6/span 4","3/4","linear-gradient(120deg,#ffcf3f,#ff8a3d,#ffcf3f)","growth",gs,"Livelihoods",0],
+ ["10/span 3","4/5","linear-gradient(120deg,#111,#ff5a1f,#111)","hands",ws,"Volunteers","60px"]
+];
+$("#shots").innerHTML=shots.map(([c,a,g,k,s,l,m],i)=>`<div class="shot clip rv" style="grid-column:${c};aspect-ratio:${a};--g:${g};margin-top:${m}">${svgC(k,s)}<span>${l}</span></div>`).join("");
+
+const progs=[
+ ["Awareness","Campaigns","megaphone","linear-gradient(135deg,#ff5a1f,#ffb08f)"],
+ ["Education","Workshops & classes","receipt","linear-gradient(135deg,#ffcf3f,#ff8a3d)"],
+ ["Community support","Guidance & care","desk","linear-gradient(135deg,#1c1c1c,#555)"],
+ ["Skills & livelihoods","Training","growth","linear-gradient(135deg,#e4e1da,#ff5a1f)"],
+ ["Health & wellbeing","With local partners","hands","linear-gradient(135deg,#ff8a3d,#ffcf3f)"],
+ ["Safe workplaces","POSH","shield","linear-gradient(135deg,#111,#ff5a1f)"]
+];
+$("#plist").innerHTML=progs.map(([n,c,k,g],i)=>`<a class="prow rv" href="${n=="Safe workplaces"?"#posh":"#contact"}" data-i="${i}" ${n=="Safe workplaces"?"":`data-topic="General enquiry"`}><h3>${n}</h3><small>${c}</small></a>`).join("");
+const PIMG=["podcast","classroom","community-work","laptop-meeting","health-care","high-five"];
+const peek=$("#peek");let px=0,py=0,tx=0,ty=0,raf=0;
+const loop=()=>{px+=(tx-px)*.18;py+=(ty-py)*.18;peek.style.left=px+"px";peek.style.top=py+"px";raf=Math.abs(tx-px)+Math.abs(ty-py)>.5?requestAnimationFrame(loop):0};
+document.querySelectorAll(".prow").forEach(r=>{
+  r.addEventListener("pointerenter",e=>{const p=progs[+r.dataset.i];peek.style.setProperty("--g",p[3]);peek.innerHTML=im(PIMG[+r.dataset.i],"");if(!peek.classList.contains("on")){px=tx=e.clientX;py=ty=e.clientY}peek.classList.add("on")});
+  r.addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)});
+  r.addEventListener("pointerleave",()=>peek.classList.remove("on"));
+});
+
+const svc7=[
+ ["Awareness campaigns","Conversations, events and media that help people understand their rights, choices and options."],
+ ["Education & workshops","Classes and learning resources for students, families and communities."],
+ ["Community support","A friendly place to bring questions and find the right next step."],
+ ["Skills & livelihoods","Training and support for steady, dignified work."],
+ ["Health & wellbeing","Activities with local partners that help people feel well and cared for."],
+ ["Women & youth","Opportunities for confident decisions and leadership."],
+ ["POSH & safe workplaces","Training, Internal Committee support and compliance help for organisations."]
+];
+$("#slist").innerHTML=svc7.map(([b,p],i)=>`<div class="srow rv" style="--d:${i*.04}s"><i>0${i+1}</i><div><b>${b}</b><p>${p}</p></div></div>`).join("");
+
+const vals=[
+ ["People first, always.","Our first value","people","linear-gradient(135deg,#ff5a1f,#ffb08f)"],
+ ["Small steps add up to big change.","How we work","growth","linear-gradient(135deg,#ffcf3f,#ff8a3d)"],
+ ["Nobody should have to figure it out alone.","Why we exist","hands","linear-gradient(135deg,#1c1c1c,#555)"]
+];
+$("#vals").innerHTML=vals.map(([q,w,k,g])=>`<figure class="val rv" style="margin:0"><q>${q}</q><figcaption class="who"><span class="av" style="--g:${g}">${svgC(k,g.includes("#1c1c1c")?ws:gs)}</span><span><b>Go-Pal</b><small>${w}</small></span></figcaption></figure>`).join("");
+
+const faq5=[
+ ["What does Go-Pal do?","We run programs across awareness, education, community support, livelihoods, wellbeing and safe workplaces. Our work changes with what communities need."],
+ ["How can I volunteer?","Click Let's talk and choose Volunteering. We'll find something that fits your time and skills."],
+ ["How are donations used?","Donations support our programs where they are needed most. Ask us for details about any program you'd like to support."],
+ ["Can organisations partner with us?","Yes. Companies, schools and other groups can team up with us on programs, events or POSH training."],
+ ["Do you offer POSH training?","Yes. See the POSH tab for training, Internal Committee support and compliance help."]
+];
+$("#faq2").innerHTML=faq5.map(([q,a],i)=>`<details class="rv" ${i?"":"open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+// drawer
+const dr=$("#drawer");let lastFocus=null;
+const openD=()=>{lastFocus=document.activeElement;dr.classList.add("open");dr.setAttribute("aria-hidden","false");setTimeout(()=>$("#f-name").focus({preventScroll:true}),400)};
+const closeD=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true");lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#contact"]');if(a){e.preventDefault();openD()}if(e.target.closest("[data-close]"))closeD()});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&dr.classList.contains("open"))closeD()});
+
+// network "video"
+const cv=$("#net"),cx=cv.getContext("2d");let W=0,H=0,P=[];const dpr=Math.min(devicePixelRatio||1,2);let mx=-1e4,my=-1e4;
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(150,W*H/9000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()<.12?3.2:1.8,o:Math.random()<.12}))};
+const frame=()=>{
+  if(W&&cv.offsetParent){
+    cx.fillStyle="#111";cx.fillRect(0,0,W,H);
+    const g=cx.createRadialGradient(W*.7,H*.3,0,W*.7,H*.3,W*.6);g.addColorStop(0,"rgba(255,90,31,.22)");g.addColorStop(1,"rgba(255,90,31,0)");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    for(const p of P){if(!reduce){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;if(d<14000){p.x+=dx*.02;p.y+=dy*.02}}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<11000){cx.strokeStyle=`rgba(239,237,232,${(1-d/11000)*.28})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    for(const p of P){cx.fillStyle=p.o?"#ff5a1f":"rgba(239,237,232,.9)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+  }
+  requestAnimationFrame(frame);
+};
+reelbox.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+reelbox.addEventListener("pointerleave",()=>{mx=my=-1e4});
+const ro=new ResizeObserver(size);ro.observe(cv);size();frame();
+
+// reveals for new content
+document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+onS();
+
+// preloader
+const pc=$("#pct2");let n=0;
+const go=()=>{$("#pre2").classList.add("go");document.body.classList.add("ready")};
+if(reduce)go();else{const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*8));pc.textContent=n;if(n>=100){clearInterval(iv);setTimeout(go,200)}},40)}
+
+// ===== stock photos =====
+const im=(f,a)=>`<img class="ph-img" src="img/${f}.jpg" alt="${a}" loading="lazy" decoding="async">`;
+const put=(el,f,a)=>{if(!el)return;el.querySelectorAll(":scope>svg").forEach(x=>x.remove());el.insertAdjacentHTML("afterbegin",im(f,a))};
+put($("#poshpic"),"office-talk","A trainer leading a workplace session");
+put($("#learnpic"),"laptop-meeting","People learning on a laptop");
+[["team-meeting","Committee members in a training"],["office-talk","An employee session"],["friends-row","Young people at an awareness event"],["woman-leader","A woman leader at work"]].forEach(([f,a],i)=>put(document.querySelectorAll("#gal .photo")[i],f,a));
+
+const shotImgs=[["volunteers-outdoors","Volunteers at an awareness drive"],["women-talking","A community meet"],["classroom","Children in a learning session"],["women-laptop","Women learning new skills"],["volunteer","A Go-Pal volunteer"]];
+document.querySelectorAll("#shots .shot").forEach((el,i)=>shotImgs[i]&&put(el,...shotImgs[i]));
+document.querySelectorAll("#vals .av").forEach((el,i)=>put(el,["hands-heart","hands-together","reaching-hands"][i],""));
+
+}
+</script>
+</body>
+</html>
