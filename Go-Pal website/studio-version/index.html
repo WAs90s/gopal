@@ -90,14 +90,6 @@ p{margin:0}
 .facts4 span{color:var(--mute);font-size:15px;display:block;margin-top:8px}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .ticks li{padding-left:30px;position:relative}.ticks li::before{content:"✓";position:absolute;left:0;font-weight:700;color:#f2b705}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sv{background:#fffaf1;border:2px solid rgba(42,10,18,.1);border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s}
-.sv:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--red);box-shadow:6px 8px 0 var(--red)}
-.sv svg{width:62px;height:62px;background:var(--red);border-radius:18px;padding:6px}
-.sv h3{font-size:22px;color:var(--red)}
-.sv p{color:var(--mute);font-size:15px;flex:1}
-.sv a{font-weight:700;text-decoration:none;font-size:15px;align-self:start;border-bottom:2px solid currentColor;transition:color .3s}
-.sv a:hover{color:var(--red)}
 .proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:p}
 .proc div{counter-increment:p;padding:26px 22px;border-radius:24px;background:var(--red);color:var(--cream);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .proc div:hover{transform:rotate(0) translateY(-4px)}
@@ -117,8 +109,8 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 22px 20px;color:var(--mute)}
 .links a.chip.on{background:var(--cream);color:var(--red)}
 nav.solid .links a.chip.on{background:var(--red);color:var(--cream);border-color:var(--red)}
-@media(max-width:900px){.ph-grid,.faqwrap{grid-template-columns:minmax(0,1fr)}.facts4,.svc,.proc,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.svc,.proc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.ph-grid,.faqwrap{grid-template-columns:minmax(0,1fr)}.facts4,.proc,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proc{grid-template-columns:minmax(0,1fr)}}
 /* POSH tab: calm, professional consultancy look (its own style, unlike the playful home page) */
 #poshpage{background:#fbf8f5;--pr:#7a0f2b}
 #poshpage h1,#poshpage h2,#poshpage h3,#poshpage .facts4 b,#poshpage .facts div,#poshpage .proc div::before,#poshpage .sticker{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.025em}
@@ -136,9 +128,6 @@ nav.solid .links a.chip.on{background:var(--red);color:var(--cream);border-color
 #poshpage .facts4 div:hover{transform:none}
 #poshpage .facts4 b{font-size:clamp(34px,4vw,48px)}
 #poshpage .wine{background:#2a0a12}
-#poshpage .sv{background:#fff;border:1px solid rgba(42,10,18,.08);box-shadow:0 12px 30px -22px rgba(42,10,18,.35)}
-#poshpage .sv:hover{transform:translateY(-6px);box-shadow:0 22px 40px -20px rgba(178,18,54,.35);border-color:rgba(178,18,54,.35)}
-#poshpage .sv svg{border-radius:14px}
 #poshpage .proc div{transform:none;background:#fff;color:var(--ink);border:1px solid rgba(42,10,18,.08);border-top:4px solid var(--red);border-radius:16px}
 #poshpage .proc div:hover{transform:translateY(-4px)}
 #poshpage .proc div::before{color:var(--red);font-size:28px}
@@ -506,7 +495,6 @@ footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 
     </div>
     <div class="tabs rv" role="tablist" id="tabs"></div>
     <div id="panels"></div>
-    <div class="svc" id="svc" style="margin-top:50px"></div>
   </div>
 </section>
 
@@ -586,6 +574,7 @@ const posh=[
  {id:"committee",t:"Internal Committee",h:"Setting up and strengthening your IC",p:"Every organisation with ten or more employees must form an Internal Committee. We help you constitute it correctly and give members the confidence to run fair inquiries.",l:[["Constitution","Presiding officer, members and an external member, as the Act requires."],["External member empanelment","Experienced, independent members for your committee."],["Inquiry support","Guidance on notices, hearings, evidence and reports."]]},
  {id:"training",t:"Training",h:"Awareness that actually lands",p:"Interactive, scenario-led sessions tailored to your teams, in person or online, and in local languages.",l:[["Employee awareness","What harassment is, how to report it and how to be a good bystander."],["Managers and leaders","Spotting early signs, responding well and avoiding retaliation."],["IC member training","Law, procedure, interviewing skills and writing sound findings."]]},
  {id:"compliance",t:"Compliance",h:"Policies, reports and records in order",p:"We review where you stand and close the gaps, so you are ready for inspections and, more importantly, for your people.",l:[["Policy drafting","A clear, readable POSH policy aligned to the Act and your context."],["Annual report","Help preparing the annual report your IC must file."],["Gap review","A check of notices, records, training logs and committee terms."]]},
+ {id:"services",t:"Our Services",h:"How we help organisations",p:"Everything an organisation needs to meet the Act, from first policy to annual report. Pick one, or let us handle the whole cycle.",l:[["External member","Experienced, independent professionals to serve as the external member on your Internal Committee."],["Policy drafting","A clear, readable POSH policy written for your organisation, then rolled out to every team."],["Annual reporting","We help your committee prepare and file the annual report the Act requires."],["IC member training","Law, procedure, interviewing and fair findings, so your committee can act with confidence."],["Employee training","Interactive sessions on what harassment is, how to report it and how to be a good bystander."],["Awareness programs","Posters, campaigns and short sessions that keep respect visible all year."],["Consultation","Advice on tricky cases, gaps in your setup or a change in your organisation."],["Complaint inquiry support","Guidance for committees through notices, hearings, evidence and the final report."]]},
  {id:"concern",t:"Raise a concern",h:"If something has happened to you",p:"You are not alone, and it is not your fault. You can go to your workplace Internal Committee, or to the Local Committee in your district if there is no IC or the complaint is against the employer.",l:[["Talk to us confidentially","We can explain your options before you decide anything."],["Timelines","Complaints are generally filed within three months of the incident."],["Emergency","If you are in danger right now, call 112 (India)."]]}
 ];
 $("#tabs").innerHTML=posh.map((x,i)=>`<button class="tab" role="tab" id="tab-${x.id}" aria-controls="pn-${x.id}" aria-selected="${i==0}" tabindex="${i?-1:0}">${x.t}</button>`).join("");
@@ -605,18 +594,6 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 // ===== POSH page =====
 $("#poshpic").innerHTML=svg("shield")+``;
 $("#pfacts").innerHTML=[["2013","Year the POSH Act was passed"],["10+","Employees: Internal Committee required"],["3 mo","Time to file a complaint, extendable by 3 more"],["90","Days for the committee to complete an inquiry"]].map(([b,t],i)=>`<div class="rv" style="--d:${i*.07}s"><b>${b}</b><span>${t}</span></div>`).join("");
-const svcS=`fill="none" stroke="#f6ead7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"`;
-const svcs=[
- ["External member","Experienced, independent professionals to serve as the external member on your Internal Committee.","people"],
- ["Policy drafting","A clear, readable POSH policy written for your organisation, then rolled out to every team.","receipt"],
- ["Annual reporting","We help your committee prepare and file the annual report the Act requires.","growth"],
- ["IC member training","Law, procedure, interviewing and fair findings, so your committee can act with confidence.","shield"],
- ["Employee training","Interactive sessions on what harassment is, how to report it and how to be a good bystander.","megaphone"],
- ["Awareness programs","Posters, campaigns and short sessions that keep respect visible all year.","hands"],
- ["Consultation","Advice on tricky cases, gaps in your setup or a change in your organisation.","desk"],
- ["Complaint inquiry support","Guidance for committees through notices, hearings, evidence and the final report.","phone"]
-];
-$("#svc").innerHTML=svcs.map(([h,p,i],k)=>`<article class="sv rv" style="--d:${(k%4)*.07}s"><svg viewBox="0 0 300 280" aria-hidden="true">${ill[i].replace(st,svcS)}</svg><h3>${h}</h3><p>${p}</p><a href="#contact" data-topic="POSH training or compliance">Ask about this →</a></article>`).join("");
 const faqs=[
  ["Who does the POSH Act protect?","It protects women at the workplace, including employees, interns, trainees, contract workers and visitors. Many organisations choose to make their own policy gender-neutral as well."],
  ["Does every organisation need an Internal Committee?","Every employer with ten or more employees must set up an Internal Committee at each office or unit. It needs a senior woman as presiding officer, at least two employee members and one external member, and at least half its members must be women."],
