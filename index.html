@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Go-Pal NGO</title>
-<meta name="claude:search" content="A one-page website for Go-Pal, the Global Organization for People's Advancement in Life, an NGO working across awareness, education, empowerment and community programs. It has a bold creative-studio look: oversized condensed capitals, a full-width animated network showreel that grows as you scroll, a ticker, a program list with a cursor-following preview, services, values, FAQs and a Let's Talk contact drawer. A separate POSH (Prevention of Sexual Harassment) tab covers services, an online course, a guide, trainings and FAQs.">
+<meta name="claude:search" content="A one-page website for Go-Pal, the Global Organization for People's Advancement in Life, an NGO working across awareness, education, empowerment and community programs. It has a bold creative-studio look: oversized condensed capitals, a full-width animated network showreel that grows as you scroll, a ticker, a program list with a cursor-following preview, services, values, FAQs and a Let's Talk contact drawer. A separate POSH (Prevention of Sexual Harassment) tab covers services, a guide and FAQs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -90,23 +90,6 @@ p{margin:0}
 .facts4 span{color:var(--mute);font-size:15px;display:block;margin-top:8px}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .ticks li{padding-left:30px;position:relative}.ticks li::before{content:"✓";position:absolute;left:0;font-weight:700;color:#f2b705}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sv{background:#fffaf1;border:2px solid rgba(42,10,18,.1);border-radius:24px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s}
-.sv:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--red);box-shadow:6px 8px 0 var(--red)}
-.sv svg{width:62px;height:62px;background:var(--red);border-radius:18px;padding:6px}
-.sv h3{font-size:22px;color:var(--red)}
-.sv p{color:var(--mute);font-size:15px;flex:1}
-.sv a{font-weight:700;text-decoration:none;font-size:15px;align-self:start;border-bottom:2px solid currentColor;transition:color .3s}
-.sv a:hover{color:var(--red)}
-.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:p}
-.proc div{counter-increment:p;padding:26px 22px;border-radius:24px;background:var(--red);color:var(--cream);transform:rotate(var(--r));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.proc div:hover{transform:rotate(0) translateY(-4px)}
-.proc div::before{content:counter(p);font-family:Shrikhand,serif;font-size:34px;display:block;color:#f2b705}
-.proc b{font-size:20px;display:block;margin:6px 0}
-.proc p{opacity:.88;font-size:15px}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.gal .photo{aspect-ratio:3/4}
-.gal .photo:nth-child(odd){--r:-2deg}.gal .photo:nth-child(even){--r:2deg}
 .faqwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:start}
 details{background:var(--cream);color:var(--ink);border-radius:20px;margin-bottom:12px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 details:hover{transform:translateX(4px)}
@@ -117,8 +100,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 22px 20px;color:var(--mute)}
 .links a.chip.on{background:var(--cream);color:var(--red)}
 nav.solid .links a.chip.on{background:var(--red);color:var(--cream);border-color:var(--red)}
-@media(max-width:900px){.ph-grid,.faqwrap{grid-template-columns:minmax(0,1fr)}.facts4,.svc,.proc,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.svc,.proc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.ph-grid,.faqwrap{grid-template-columns:minmax(0,1fr)}.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* POSH tab: calm, professional consultancy look (its own style, unlike the playful home page) */
 #poshpage{background:#fbf8f5;--pr:#7a0f2b}
 #poshpage h1,#poshpage h2,#poshpage h3,#poshpage .facts4 b,#poshpage .facts div,#poshpage .proc div::before,#poshpage .sticker{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.025em}
@@ -136,13 +118,6 @@ nav.solid .links a.chip.on{background:var(--red);color:var(--cream);border-color
 #poshpage .facts4 div:hover{transform:none}
 #poshpage .facts4 b{font-size:clamp(34px,4vw,48px)}
 #poshpage .wine{background:#2a0a12}
-#poshpage .sv{background:#fff;border:1px solid rgba(42,10,18,.08);box-shadow:0 12px 30px -22px rgba(42,10,18,.35)}
-#poshpage .sv:hover{transform:translateY(-6px);box-shadow:0 22px 40px -20px rgba(178,18,54,.35);border-color:rgba(178,18,54,.35)}
-#poshpage .sv svg{border-radius:14px}
-#poshpage .proc div{transform:none;background:#fff;color:var(--ink);border:1px solid rgba(42,10,18,.08);border-top:4px solid var(--red);border-radius:16px}
-#poshpage .proc div:hover{transform:translateY(-4px)}
-#poshpage .proc div::before{color:var(--red);font-size:28px}
-#poshpage .proc p{color:var(--mute)}
 #poshpage .marq{background:#2a0a12}
 #poshpage .row span{transform:none;font-family:"DM Sans",sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,26px);background:none;color:var(--cream);border:1px solid rgba(246,234,215,.3)}
 #poshpage #pfaq{background:#fff;color:var(--ink)}
@@ -484,7 +459,7 @@ footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 
       <p class="hand rv">Go-Pal POSH</p>
       <h1 class="rv" style="--d:.05s">Making workplaces safer, one team at a time.</h1>
       <p class="rv" style="--d:.1s;margin:18px 0 28px;max-width:54ch;opacity:.92">The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 asks every employer in India, whatever its size or sector, to prevent harassment and to resolve complaints fairly. Go-Pal helps you do both, from setting up your Internal Committee to training every employee.</p>
-      <div class="cta rv" style="--d:.15s"><a class="btn solid" href="#contact" data-topic="POSH training or compliance">Book a POSH session <span class="ar">→</span></a><a class="btn" href="#pe-learn">Online course</a></div>
+      <div class="cta rv" style="--d:.15s"><a class="btn solid" href="#contact" data-topic="POSH training or compliance">Book a POSH session <span class="ar">→</span></a></div>
     </div>
     <div class="rv" style="position:relative;--d:.15s">
       <div class="photo" style="aspect-ratio:4/5;--g:linear-gradient(160deg,#ff7a45,#111111)" id="poshpic"></div>
@@ -497,59 +472,14 @@ footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 
   <div class="wrap facts4" id="pfacts"></div>
 </section>
 
-<section class="band wine" id="pe-learn">
-  <div class="wrap ph-grid">
-    <div class="rv" style="position:relative">
-      <div class="photo" style="aspect-ratio:5/4;--r:-2deg;--g:linear-gradient(135deg,#ff5a1f,#ffcf3f)" id="learnpic"></div>
-      <div class="sticker" style="right:-8px;top:-14px">Self-paced</div>
-    </div>
-    <div>
-      <h2 class="rv">Go-Pal POSH eLearn</h2>
-      <p class="rv" style="--d:.08s;margin:14px 0 22px;opacity:.9">An online course for teams that can't all be in one room. Short video lessons, real workplace scenarios and quick checks, with a completion certificate for your records.</p>
-      <ul class="ticks rv" style="--d:.12s"><li>Available in English and Hindi, with more languages planned</li><li>Runs on our portal or inside your own learning system (SCORM)</li><li>Progress reports for HR, ready for your annual POSH report</li></ul>
-      <p class="note" style="color:inherit;opacity:.75">Course details are a proposed outline for this draft.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="pservices">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="rv">Our POSH services</h2>
-      <p class="rv" style="--d:.1s">Everything an organisation needs to meet the Act, from first policy to annual report. Pick one, or let us handle the whole cycle.</p>
-    </div>
-    <div class="svc" id="svc"></div>
-  </div>
-</section>
-
 <section class="band wine" id="punderstand">
   <div class="wrap">
     <div class="posh-head">
       <h2 class="rv">Understand POSH</h2>
-      <p class="rv" style="--d:.1s">A plain-language guide to what the law asks, and what to do if something has happened to you.</p>
+      <p class="rv" style="--d:.1s">A plain-language guide to what the law asks, what to do if something has happened to you, and how we can help organisations meet the Act.</p>
     </div>
     <div class="tabs rv" role="tablist" id="tabs"></div>
     <div id="panels"></div>
-  </div>
-</section>
-
-<section class="band" id="pprocess">
-  <div class="wrap">
-    <h2 class="rv">How we work with you</h2>
-    <div class="proc" id="proc"></div>
-  </div>
-</section>
-
-<div class="marq" aria-hidden="true"><div class="row" id="r3"></div></div>
-
-<section class="band" id="ptrain">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="rv">Recent trainings</h2>
-      <p class="rv" style="--d:.1s">Snapshots from sessions with teams, committees and campuses.</p>
-    </div>
-    <div class="gal" id="gal"></div>
-    <p class="note">Stock photos from Unsplash, to swap for real training photos.</p>
   </div>
 </section>
 
@@ -629,6 +559,7 @@ const posh=[
  {id:"committee",t:"Internal Committee",h:"Setting up and strengthening your IC",p:"Every organisation with ten or more employees must form an Internal Committee. We help you constitute it correctly and give members the confidence to run fair inquiries.",l:[["Constitution","Presiding officer, members and an external member, as the Act requires."],["External member empanelment","Experienced, independent members for your committee."],["Inquiry support","Guidance on notices, hearings, evidence and reports."]]},
  {id:"training",t:"Training",h:"Awareness that actually lands",p:"Interactive, scenario-led sessions tailored to your teams, in person or online, and in local languages.",l:[["Employee awareness","What harassment is, how to report it and how to be a good bystander."],["Managers and leaders","Spotting early signs, responding well and avoiding retaliation."],["IC member training","Law, procedure, interviewing skills and writing sound findings."]]},
  {id:"compliance",t:"Compliance",h:"Policies, reports and records in order",p:"We review where you stand and close the gaps, so you are ready for inspections and, more importantly, for your people.",l:[["Policy drafting","A clear, readable POSH policy aligned to the Act and your context."],["Annual report","Help preparing the annual report your IC must file."],["Gap review","A check of notices, records, training logs and committee terms."]]},
+ {id:"services",t:"Our Services",h:"How we help organisations",p:"Everything an organisation needs to meet the Act, from first policy to annual report. Pick one, or let us handle the whole cycle.",l:[["External member","Experienced, independent professionals to serve as the external member on your Internal Committee."],["Policy drafting","A clear, readable POSH policy written for your organisation, then rolled out to every team."],["Annual reporting","We help your committee prepare and file the annual report the Act requires."],["IC member training","Law, procedure, interviewing and fair findings, so your committee can act with confidence."],["Employee training","Interactive sessions on what harassment is, how to report it and how to be a good bystander."],["Awareness programs","Posters, campaigns and short sessions that keep respect visible all year."],["Consultation","Advice on tricky cases, gaps in your setup or a change in your organisation."],["Complaint inquiry support","Guidance for committees through notices, hearings, evidence and the final report."]]},
  {id:"concern",t:"Raise a concern",h:"If something has happened to you",p:"You are not alone, and it is not your fault. You can go to your workplace Internal Committee, or to the Local Committee in your district if there is no IC or the complaint is against the employer.",l:[["Talk to us confidentially","We can explain your options before you decide anything."],["Timelines","Complaints are generally filed within three months of the incident."],["Emergency","If you are in danger right now, call 112 (India)."]]}
 ];
 $("#tabs").innerHTML=posh.map((x,i)=>`<button class="tab" role="tab" id="tab-${x.id}" aria-controls="pn-${x.id}" aria-selected="${i==0}" tabindex="${i?-1:0}">${x.t}</button>`).join("");
@@ -647,23 +578,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
 // ===== POSH page =====
 $("#poshpic").innerHTML=svg("shield")+``;
-$("#learnpic").innerHTML=svg("phone")+``;
 $("#pfacts").innerHTML=[["2013","Year the POSH Act was passed"],["10+","Employees: Internal Committee required"],["3 mo","Time to file a complaint, extendable by 3 more"],["90","Days for the committee to complete an inquiry"]].map(([b,t],i)=>`<div class="rv" style="--d:${i*.07}s"><b>${b}</b><span>${t}</span></div>`).join("");
-const svcS=`fill="none" stroke="#f6ead7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"`;
-const svcs=[
- ["External member","Experienced, independent professionals to serve as the external member on your Internal Committee.","people"],
- ["Policy drafting","A clear, readable POSH policy written for your organisation, then rolled out to every team.","receipt"],
- ["Annual reporting","We help your committee prepare and file the annual report the Act requires.","growth"],
- ["IC member training","Law, procedure, interviewing and fair findings, so your committee can act with confidence.","shield"],
- ["Employee training","Interactive sessions on what harassment is, how to report it and how to be a good bystander.","megaphone"],
- ["Awareness programs","Posters, campaigns and short sessions that keep respect visible all year.","hands"],
- ["Consultation","Advice on tricky cases, gaps in your setup or a change in your organisation.","desk"],
- ["Complaint inquiry support","Guidance for committees through notices, hearings, evidence and the final report.","phone"]
-];
-$("#svc").innerHTML=svcs.map(([h,p,i],k)=>`<article class="sv rv" style="--d:${(k%4)*.07}s"><svg viewBox="0 0 300 280" aria-hidden="true">${ill[i].replace(st,svcS)}</svg><h3>${h}</h3><p>${p}</p><a href="#contact" data-topic="POSH training or compliance">Ask about this →</a></article>`).join("");
-$("#proc").innerHTML=[["Assess","We review your policy, committee, records and training so far.","-2deg"],["Set up","We constitute or refresh your Internal Committee and policy.","1.5deg"],["Train","Sessions for employees, managers and committee members.","-1deg"],["Review","An annual check-in and help with your annual report.","2deg"]].map(([b,t,r],i)=>`<div class="rv" style="--r:${r};--d:${i*.08}s"><b>${b}</b><p>${t}</p></div>`).join("");
-$("#r3").innerHTML=fill(["Respect at work","Safe to speak","Fair inquiries","Zero tolerance","Trained committees","Aware teams"]);
-$("#gal").innerHTML=[["shield","linear-gradient(160deg,#ff5a1f,#111111)","IC training"],["people","linear-gradient(160deg,#ff8a3d,#2a2a2a)","Employee session"],["megaphone","linear-gradient(160deg,#3a3a3a,#111111)","Campus awareness"],["hands","linear-gradient(160deg,#ff5a1f,#ffcf3f)","Leadership workshop"]].map(([i,g,l],k)=>`<div class="photo rv" style="--g:${g};--d:${k*.08}s">${svg(i)}<span class="lbl">${l}</span></div>`).join("");
 const faqs=[
  ["Who does the POSH Act protect?","It protects women at the workplace, including employees, interns, trainees, contract workers and visitors. Many organisations choose to make their own policy gender-neutral as well."],
  ["Does every organisation need an Internal Committee?","Every employer with ten or more employees must set up an Internal Committee at each office or unit. It needs a senior woman as presiding officer, at least two employee members and one external member, and at least half its members must be women."],
@@ -789,8 +704,6 @@ if(reduce)go();else{const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.ra
 const im=(f,a)=>`<img class="ph-img" src="img/${f}.jpg" alt="${a}" loading="lazy" decoding="async">`;
 const put=(el,f,a)=>{if(!el)return;el.querySelectorAll(":scope>svg").forEach(x=>x.remove());el.insertAdjacentHTML("afterbegin",im(f,a))};
 put($("#poshpic"),"office-talk","A trainer leading a workplace session");
-put($("#learnpic"),"laptop-meeting","People learning on a laptop");
-[["team-meeting","Committee members in a training"],["office-talk","An employee session"],["friends-row","Young people at an awareness event"],["woman-leader","A woman leader at work"]].forEach(([f,a],i)=>put(document.querySelectorAll("#gal .photo")[i],f,a));
 
 const shotImgs=[["volunteers-outdoors","Volunteers at an awareness drive"],["women-talking","A community meet"],["classroom","Children in a learning session"],["women-laptop","Women learning new skills"],["volunteer","A Go-Pal volunteer"]];
 document.querySelectorAll("#shots .shot").forEach((el,i)=>shotImgs[i]&&put(el,...shotImgs[i]));
