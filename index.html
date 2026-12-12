@@ -120,7 +120,6 @@ nav.solid .links a.chip.on{background:var(--red);color:var(--cream);border-color
 #poshpage .wine{background:#2a0a12}
 #poshpage .marq{background:#2a0a12}
 #poshpage .row span{transform:none;font-family:"DM Sans",sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,26px);background:none;color:var(--cream);border:1px solid rgba(246,234,215,.3)}
-#poshpage #pfaq{background:#fff;color:var(--ink)}
 #poshpage details{background:#fbf8f5;border:1px solid rgba(42,10,18,.08)}
 #poshpage details:hover{transform:none;border-color:rgba(178,18,54,.35)}
 #poshpage .tab:hover{transform:translateY(-2px)}
@@ -311,7 +310,6 @@ footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 
 #poshpage{background:var(--bg)}
 #poshpage .ph-hero{background:var(--ink)!important;color:var(--bg)}
 #poshpage .wine,#poshpage .marq{background:#1c1c1c!important}
-#poshpage #pfaq{background:#fff}
 #poshpage .panel{background:var(--bg)}
 #poshpage .btn.solid{background:var(--acc);border-color:var(--acc);color:#111}
 #poshpage .sticker{background:var(--acc);color:#111}
@@ -483,13 +481,6 @@ footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 
   </div>
 </section>
 
-<section class="band red pattern" id="pfaq">
-  <div class="wrap faqwrap">
-    <h2 class="rv">POSH questions, answered</h2>
-    <div id="faq"></div>
-  </div>
-</section>
-
 <section class="band" id="pcta">
   <div class="wrap teaser">
     <div>
@@ -579,16 +570,6 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 // ===== POSH page =====
 $("#poshpic").innerHTML=svg("shield")+``;
 $("#pfacts").innerHTML=[["2013","Year the POSH Act was passed"],["10+","Employees: Internal Committee required"],["3 mo","Time to file a complaint, extendable by 3 more"],["90","Days for the committee to complete an inquiry"]].map(([b,t],i)=>`<div class="rv" style="--d:${i*.07}s"><b>${b}</b><span>${t}</span></div>`).join("");
-const faqs=[
- ["Who does the POSH Act protect?","It protects women at the workplace, including employees, interns, trainees, contract workers and visitors. Many organisations choose to make their own policy gender-neutral as well."],
- ["Does every organisation need an Internal Committee?","Every employer with ten or more employees must set up an Internal Committee at each office or unit. It needs a senior woman as presiding officer, at least two employee members and one external member, and at least half its members must be women."],
- ["What if we have fewer than ten employees?","Complaints from smaller workplaces, or against the employer, go to the Local Committee set up by the District Officer."],
- ["How long does someone have to file a complaint?","Within three months of the incident, or of the last incident in a series. The committee can extend this by another three months if there was a good reason for the delay."],
- ["Is a complaint kept confidential?","Yes. The Act forbids publishing the identity of the complainant, the respondent, witnesses and the details of the inquiry."],
- ["Can a complaint be settled without an inquiry?","At the complainant's request, the committee can try conciliation first. Money cannot be the basis of a settlement."],
- ["What happens if an employer doesn't comply?","Penalties start at up to ₹50,000. Repeat violations can bring higher fines and cancellation of a business licence or registration."]
-];
-$("#faq").innerHTML=faqs.map(([q,a],i)=>`<details class="rv" style="--d:${i*.05}s" ${i?"":"open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
 
 document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
 
