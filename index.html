@@ -497,7 +497,7 @@ footer.f26{background:var(--ink);color:var(--bg);padding:clamp(80px,10vw,140px) 
 <footer class="f26">
   <div class="wrap" style="position:relative">
     <div class="dsp huge rv">Let's do<br>good <span>together</span></div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px" class="rv"><a class="talk big lt" href="#contact"><i></i>Let's talk</a><a class="talk big" style="border:1.5px solid rgba(239,237,232,.4)" href="#contact" data-topic="Donating"><i></i>Donate</a></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px" class="rv"><a class="talk big lt" href="#contact"><i></i>Let's talk</a></div>
     <div class="fcols">
       <div><small>Contact</small><a href="mailto:support@go-pal.org">support@go-pal.org</a><a href="tel:+919187853643">+91 91878 53643</a></div>
       <div><small>Menu</small><a href="#programs">Programs</a><a href="#about">About us</a><a href="#posh">POSH</a><a href="#questions">FAQ</a></div>
@@ -684,7 +684,7 @@ if(reduce)go();else{const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.ra
 // ===== stock photos =====
 const im=(f,a)=>`<img class="ph-img" src="img/${f}.jpg" alt="${a}" loading="lazy" decoding="async">`;
 const put=(el,f,a)=>{if(!el)return;el.querySelectorAll(":scope>svg").forEach(x=>x.remove());el.insertAdjacentHTML("afterbegin",im(f,a))};
-put($("#poshpic"),"office-talk","A trainer leading a workplace session");
+put($("#poshpic"),"team-meeting","Committee members in a training session");
 
 const shotImgs=[["volunteers-outdoors","Volunteers at an awareness drive"],["women-talking","A community meet"],["classroom","Children in a learning session"],["women-laptop","Women learning new skills"],["volunteer","A Go-Pal volunteer"]];
 document.querySelectorAll("#shots .shot").forEach((el,i)=>shotImgs[i]&&put(el,...shotImgs[i]));
